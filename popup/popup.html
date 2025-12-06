@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubScope - Subdomain Discovery</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h1 class="title">SubScope</h1>
+      </div>
+      <div class="version">v1.0.0</div>
+    </header>
+
+    <!-- Domain Display -->
+    <div class="domain-section">
+      <label for="domain-input" class="label">Target Domain:</label>
+      <div class="domain-input-wrapper">
+        <input 
+          type="text" 
+          id="domain-input" 
+          class="domain-input" 
+          placeholder="example.com"
+          readonly
+        >
+        <button id="edit-domain-btn" class="icon-btn" title="Edit domain">
+          ✏️
+        </button>
+      </div>
+    </div>
+
+    <!-- Control Section -->
+    <div class="control-section">
+      <button id="scan-btn" class="btn btn-primary">
+        <span id="scan-btn-text">🔍 Start Scan</span>
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-section" class="loading-section hidden">
+      <div class="loader"></div>
+      <p class="loading-text">Scanning subdomains...</p>
+      <p class="loading-progress" id="loading-progress">Initializing...</p>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results-section" class="results-section hidden">
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Total Found:</span>
+          <span class="stat-value" id="total-count">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Sources:</span>
+          <span class="stat-value" id="source-count">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Time:</span>
+          <span class="stat-value" id="scan-time">0s</span>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="search-section">
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="🔎 Search subdomains..."
+        >
+        <select id="category-filter" class="category-filter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <!-- Subdomain List -->
+      <div class="subdomain-list" id="subdomain-list">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-section" class="empty-section hidden">
+      <p class="empty-text">😔 No subdomains found</p>
+      <p class="empty-subtitle">Try scanning a different domain</p>
+    </div>
+
+    <!-- Error Section -->
+    <div id="error-section" class="error-section hidden">
+      <p class="error-text" id="error-message">❌ An error occurred</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="export-btn" class="btn btn-secondary" disabled>
+        📥 Export
+      </button>
+      <button id="copy-btn" class="btn btn-secondary" disabled>
+        📋 Copy All
+      </button>
+      <button id="settings-btn" class="icon-btn">
+        ⚙️
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Utility Scripts -->
+  <script src="../utils/domainParser.js"></script>
+  <script src="../utils/deduplication.js"></script>
+  <script src="../utils/categorizer.js"></script>
+  <script src="../utils/exportManager.js"></script>
+  
+  <!-- Main Popup Script -->
+  <script src="popup.js"></script>
+</body>
+</html>

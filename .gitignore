@@ -1,0 +1,55 @@
+# SubScope .gitignore
+
+# Chrome Extension Build
+*.crx
+*.pem
+*.zip
+
+# Development
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# Node modules (if using build tools)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+
+# Test files
+coverage/
+*.test.js
+__tests__/
+
+# Screenshots (optional, keep or remove)
+screenshots/*.png
+!screenshots/placeholder.png
+
+# User data
+user_data/
+*.db
+*.sqlite
+
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*~
